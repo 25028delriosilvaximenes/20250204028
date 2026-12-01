@@ -3,9 +3,9 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{{ perfil.naran_kompletu|default:"Portofóliu" }} | Portofóliu</title>
+    <title>{{ perfil.naran_kompletu|default:"Portofólio" }} | Portofólio</title>
 
-    <!-- Pasang tema sebelum halaman tampil (anti kedip) -->
+    <!-- Hili tema molok pájina loke (anti-pisca) -->
     <script>
       (function () {
         var t = "dark";
@@ -257,7 +257,7 @@
         }
       }
 
-      /* animasi pergantian tema (lingkaran) */
+      /* animasaun troka tema (sirkulu) */
       ::view-transition-old(root),
       ::view-transition-new(root) {
         animation: none;
@@ -351,7 +351,7 @@
         opacity: 0.8;
       }
 
-      /* ---------- JUDUL SEKSAUN ---------- */
+      /* ---------- TÍTULU SEKSAUN ---------- */
       .sec-head {
         margin-bottom: 2.6rem;
       }
@@ -406,7 +406,7 @@
         word-break: break-word;
       }
 
-      /* ---------- TIMELINE (edukasaun & esperiénsia) ---------- */
+      /* ---------- LIÑA TEMPU (edukasaun no esperiénsia) ---------- */
       .timeline {
         position: relative;
         padding-left: 30px;
@@ -825,10 +825,7 @@
         <div class="timeline">
           {% for x in experiensia %}
           <div class="t-item">
-            <div class="t-year">
-              {{ x.data_hahu|date:"M Y" }} - {% if x.data_remata %}{{
-              x.data_remata|date:"M Y" }}{% else %}Agora{% endif %}
-            </div>
+            <div class="t-year">{{ x.data_hahu|date:"M Y" }} - {% if x.data_remata %}{{ x.data_remata|date:"M Y" }}{% else %}Agora{% endif %}</div>
             <h3>{{ x.pozisaun }}</h3>
             <p>{{ x.naran_kompania }}</p>
             {% if x.deskrisaun %}
@@ -923,7 +920,7 @@
         "(prefers-reduced-motion: reduce)",
       ).matches;
 
-      /* --- Nama dipecah per kata (satu kata per baris) --- */
+      /* --- Naran fahe ba liafuan (liafuan ida ba liña ida) --- */
       (function () {
         var el = document.getElementById("heroName");
         var words = el.textContent.trim().split(/\s+/).filter(Boolean);
@@ -937,7 +934,7 @@
         }
       })();
 
-      /* --- Animasi ketikan --- */
+      /* --- Animasaun ketik --- */
       (function () {
         var roles = [
           "{{ perfil.titlu|escapejs }}",
@@ -972,7 +969,7 @@
         tick();
       })();
 
-      /* --- Dark / Light dengan animasi lingkaran --- */
+      /* --- Dark / Light ho animasaun sirkulu --- */
       (function () {
         var root = document.documentElement;
         function setTheme(t) {
@@ -1017,7 +1014,7 @@
           });
       })();
 
-      /* --- Bar skill terisi saat terlihat --- */
+      /* --- Barra skill sai nakonu bainhira bele haree --- */
       (function () {
         var bars = document.querySelectorAll(".bar-fill");
         function fill(b) {
@@ -1043,7 +1040,7 @@
         });
       })();
 
-      /* --- Tutup menu mobile setelah klik --- */
+      /* --- Taka menu mobile hafoin klik --- */
       document.querySelectorAll("#menu a").forEach(function (a) {
         a.addEventListener("click", function () {
           var m = document.getElementById("menu");
