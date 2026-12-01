@@ -1,0 +1,1056 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{{ perfil.naran_kompletu|default:"Portofóliu" }} | Portofóliu</title>
+
+    <!-- Pasang tema sebelum halaman tampil (anti kedip) -->
+    <script>
+      (function () {
+        var t = "dark";
+        try {
+          t = localStorage.getItem("theme") || t;
+        } catch (e) {}
+        document.documentElement.setAttribute("data-theme", t);
+      })();
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=DM+Sans:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+
+    <style>
+      :root {
+        --bg: #050505;
+        --surface: #111114;
+        --surface-2: #1a1a20;
+        --text: #f4f1f6;
+        --muted: #a39fae;
+        --line: #2a2a33;
+        --neon: #ff2bd6;
+        --neon-soft: rgba(255, 43, 214, 0.16);
+        --on-neon: #0a0a0a;
+        --glow:
+          0 0 22px rgba(255, 43, 214, 0.55), 0 0 60px rgba(255, 43, 214, 0.25);
+        --nav-bg: rgba(12, 12, 16, 0.72);
+      }
+      [data-theme="light"] {
+        --bg: #ffffff;
+        --surface: #f6f3f8;
+        --surface-2: #ece7f0;
+        --text: #15121a;
+        --muted: #5f5a6b;
+        --line: #ddd6e3;
+        --neon: #e500b4;
+        --neon-soft: rgba(229, 0, 180, 0.12);
+        --on-neon: #ffffff;
+        --glow:
+          0 0 18px rgba(229, 0, 180, 0.35), 0 0 48px rgba(229, 0, 180, 0.15);
+        --nav-bg: rgba(255, 255, 255, 0.78);
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        background: var(--bg);
+        color: var(--text);
+        font-family: "DM Sans", system-ui, sans-serif;
+        line-height: 1.65;
+        transition:
+          background-color 0.4s,
+          color 0.4s;
+      }
+      h1,
+      h2,
+      h3,
+      h4,
+      .brand {
+        font-family: "Bricolage Grotesque", "DM Sans", sans-serif;
+        letter-spacing: -0.02em;
+      }
+      section {
+        padding: 96px 0;
+        scroll-margin-top: 40px;
+      }
+      .container {
+        max-width: 1080px;
+      }
+      a {
+        color: var(--neon);
+      }
+      ::selection {
+        background: var(--neon);
+        color: var(--on-neon);
+      }
+      :focus-visible {
+        outline: 2px solid var(--neon);
+        outline-offset: 3px;
+      }
+
+      /* ---------- NAVBAR ---------- */
+      .nav-wrap {
+        position: fixed;
+        top: 14px;
+        left: 0;
+        right: 0;
+        z-index: 1000;
+        padding: 0 14px;
+      }
+      .navbar-pill {
+        max-width: 1080px;
+        margin: 0 auto;
+        padding: 8px 12px 8px 22px;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        background: var(--nav-bg);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+      }
+      .brand {
+        font-weight: 800;
+        font-size: 1.45rem;
+        color: var(--text);
+        text-decoration: none;
+      }
+      .brand span {
+        color: var(--neon);
+      }
+      .navbar-pill .nav-link {
+        color: var(--muted);
+        font-weight: 500;
+        padding: 0.45rem 0.9rem;
+        border-radius: 999px;
+        transition:
+          color 0.2s,
+          background 0.2s;
+      }
+      .navbar-pill .nav-link:hover {
+        color: var(--text);
+        background: var(--neon-soft);
+      }
+      .navbar-toggler {
+        border: 1px solid var(--line);
+        color: var(--text);
+        padding: 0.35rem 0.6rem;
+      }
+      .navbar-toggler:focus {
+        box-shadow: none;
+      }
+      .toggler-bars {
+        display: block;
+        width: 20px;
+        height: 14px;
+        border-top: 2px solid var(--text);
+        border-bottom: 2px solid var(--text);
+        position: relative;
+      }
+      .toggler-bars::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 4px;
+        border-top: 2px solid var(--text);
+      }
+
+      .btn.btn-neon {
+        background: var(--neon);
+        color: var(--on-neon);
+        border: 2px solid var(--neon);
+        font-weight: 700;
+        border-radius: 999px;
+        padding: 0.55rem 1.3rem;
+        transition:
+          box-shadow 0.25s,
+          transform 0.2s;
+      }
+      .btn.btn-neon:hover,
+      .btn.btn-neon:focus,
+      .btn.btn-neon:active {
+        background: var(--neon);
+        border-color: var(--neon);
+        color: var(--on-neon);
+        box-shadow: var(--glow);
+        transform: translateY(-2px);
+      }
+      .btn.btn-line {
+        background: transparent;
+        color: var(--text);
+        border: 2px solid var(--line);
+        font-weight: 700;
+        border-radius: 999px;
+        padding: 0.55rem 1.3rem;
+        transition:
+          border-color 0.25s,
+          color 0.25s,
+          box-shadow 0.25s,
+          transform 0.2s;
+      }
+      .btn.btn-line:hover,
+      .btn.btn-line:focus,
+      .btn.btn-line:active {
+        background: var(--neon-soft);
+        border-color: var(--neon);
+        color: var(--neon);
+        box-shadow: var(--glow);
+        transform: translateY(-2px);
+      }
+      .theme-btn {
+        width: 42px;
+        height: 42px;
+        border-radius: 50%;
+        border: 1px solid var(--line);
+        background: var(--surface);
+        color: var(--text);
+        display: grid;
+        place-items: center;
+        position: relative;
+        cursor: pointer;
+        transition:
+          border-color 0.25s,
+          box-shadow 0.25s;
+      }
+      .theme-btn:hover {
+        border-color: var(--neon);
+        box-shadow: var(--glow);
+      }
+      .theme-btn svg {
+        position: absolute;
+        width: 20px;
+        height: 20px;
+        transition:
+          transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1),
+          opacity 0.3s;
+      }
+      .theme-btn .i-sun {
+        opacity: 0;
+        transform: rotate(-90deg) scale(0.4);
+      }
+      [data-theme="light"] .theme-btn .i-sun {
+        opacity: 1;
+        transform: none;
+        color: var(--neon);
+      }
+      [data-theme="light"] .theme-btn .i-moon {
+        opacity: 0;
+        transform: rotate(90deg) scale(0.4);
+      }
+      [data-theme="dark"] .theme-btn .i-moon {
+        color: var(--neon);
+      }
+
+      @media (max-width: 991.98px) {
+        .navbar-pill {
+          border-radius: 28px;
+        }
+        .navbar-collapse {
+          padding: 10px 0 6px;
+        }
+      }
+
+      /* animasi pergantian tema (lingkaran) */
+      ::view-transition-old(root),
+      ::view-transition-new(root) {
+        animation: none;
+        mix-blend-mode: normal;
+      }
+
+      /* ---------- HERO ---------- */
+      .hero {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        padding: 130px 0 70px;
+        position: relative;
+        overflow: hidden;
+      }
+      .hero::before {
+        content: "";
+        position: absolute;
+        width: 520px;
+        height: 520px;
+        right: -140px;
+        top: 8%;
+        background: radial-gradient(circle, var(--neon-soft), transparent 68%);
+        pointer-events: none;
+      }
+      .hello {
+        color: var(--muted);
+        font-size: 1.1rem;
+        font-weight: 500;
+        margin-bottom: 0.4rem;
+      }
+      .hero-name {
+        font-size: clamp(3rem, 9vw, 6rem);
+        font-weight: 800;
+        line-height: 0.98;
+        margin: 0 0 1rem;
+      }
+      .hero-name span {
+        display: block;
+      }
+      .role {
+        font-size: clamp(1.2rem, 3vw, 1.6rem);
+        font-weight: 500;
+        min-height: 2.2rem;
+        margin-bottom: 1rem;
+      }
+      .typed {
+        color: var(--neon);
+      }
+      .cursor {
+        display: inline-block;
+        width: 3px;
+        height: 1.2em;
+        background: var(--neon);
+        margin-left: 3px;
+        vertical-align: -0.2em;
+        animation: blink 1s steps(1) infinite;
+      }
+      @keyframes blink {
+        50% {
+          opacity: 0;
+        }
+      }
+      .intro {
+        color: var(--muted);
+        max-width: 520px;
+        font-size: 1.05rem;
+      }
+
+      .photo-frame {
+        position: relative;
+        width: min(340px, 78vw);
+        aspect-ratio: 4 / 5;
+        margin: 0 auto;
+        border-radius: 28px;
+        border: 2px solid var(--neon);
+        box-shadow: var(--glow);
+        background: var(--surface);
+        overflow: hidden;
+        display: grid;
+        place-items: center;
+      }
+      .photo-frame img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .photo-frame svg {
+        width: 55%;
+        color: var(--neon);
+        opacity: 0.8;
+      }
+
+      /* ---------- JUDUL SEKSAUN ---------- */
+      .sec-head {
+        margin-bottom: 2.6rem;
+      }
+      .sec-head h2 {
+        font-size: clamp(2rem, 5vw, 3rem);
+        font-weight: 800;
+        margin-bottom: 0.35rem;
+      }
+      .sec-head h2::after {
+        content: "";
+        display: block;
+        width: 64px;
+        height: 4px;
+        border-radius: 4px;
+        background: var(--neon);
+        box-shadow: var(--glow);
+        margin-top: 0.7rem;
+      }
+      .sec-head p {
+        color: var(--muted);
+        margin: 0;
+      }
+      .alt {
+        background: var(--surface);
+      }
+
+      /* ---------- ABOUT ---------- */
+      .info-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        overflow: hidden;
+        background: var(--bg);
+      }
+      .info-list li {
+        padding: 14px 20px;
+        border-bottom: 1px solid var(--line);
+        display: flex;
+        gap: 12px;
+      }
+      .info-list li:last-child {
+        border-bottom: 0;
+      }
+      .info-list b {
+        min-width: 96px;
+        color: var(--muted);
+        font-weight: 500;
+      }
+      .info-list span {
+        word-break: break-word;
+      }
+
+      /* ---------- TIMELINE (edukasaun & esperiénsia) ---------- */
+      .timeline {
+        position: relative;
+        padding-left: 30px;
+        border-left: 2px solid var(--line);
+        max-width: 760px;
+      }
+      .t-item {
+        position: relative;
+        padding: 0 0 2rem 0;
+      }
+      .t-item:last-child {
+        padding-bottom: 0;
+      }
+      .t-item::before {
+        content: "";
+        position: absolute;
+        left: -38px;
+        top: 6px;
+        width: 14px;
+        height: 14px;
+        border-radius: 50%;
+        background: var(--bg);
+        border: 3px solid var(--neon);
+        box-shadow: var(--glow);
+      }
+      .t-year {
+        color: var(--neon);
+        font-weight: 700;
+        font-size: 0.95rem;
+      }
+      .t-item h3 {
+        font-size: 1.3rem;
+        margin: 0.15rem 0;
+      }
+      .t-item p {
+        color: var(--muted);
+        margin: 0;
+      }
+
+      /* ---------- SKILLS ---------- */
+      .skill {
+        margin-bottom: 1.4rem;
+      }
+      .skill-top {
+        display: flex;
+        justify-content: space-between;
+        font-weight: 500;
+        margin-bottom: 8px;
+      }
+      .skill-top .pct {
+        color: var(--neon);
+        font-weight: 700;
+      }
+      .bar {
+        height: 10px;
+        border-radius: 10px;
+        background: var(--surface-2);
+        overflow: hidden;
+      }
+      .bar-fill {
+        height: 100%;
+        width: 0;
+        border-radius: 10px;
+        background: var(--neon);
+        box-shadow: var(--glow);
+        transition: width 1.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+      }
+
+      /* ---------- PROJECTS ---------- */
+      .proj {
+        background: var(--bg);
+        border: 1px solid var(--line);
+        border-radius: 22px;
+        overflow: hidden;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        transition:
+          border-color 0.25s,
+          box-shadow 0.25s;
+      }
+      .proj:hover {
+        border-color: var(--neon);
+        box-shadow: var(--glow);
+      }
+      .proj-img {
+        height: 190px;
+        background: var(--surface-2);
+        display: grid;
+        place-items: center;
+        color: var(--neon);
+        font-family: "Bricolage Grotesque", sans-serif;
+        font-weight: 800;
+        font-size: 2rem;
+      }
+      .proj-img img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .proj-body {
+        padding: 22px;
+        flex: 1;
+      }
+      .proj-body h3 {
+        font-size: 1.25rem;
+      }
+      .proj-body p {
+        color: var(--muted);
+        font-size: 0.97rem;
+      }
+      .tech {
+        display: inline-block;
+        border: 1px solid var(--neon);
+        color: var(--neon);
+        border-radius: 999px;
+        padding: 2px 12px;
+        font-size: 0.82rem;
+        font-weight: 500;
+      }
+      .proj-foot {
+        padding: 0 22px 22px;
+      }
+
+      /* ---------- CONTACT ---------- */
+      .form-control {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        color: var(--text);
+        border-radius: 14px;
+        padding: 0.8rem 1rem;
+      }
+      .form-control::placeholder {
+        color: var(--muted);
+      }
+      .form-control:focus {
+        background: var(--surface);
+        color: var(--text);
+        border-color: var(--neon);
+        box-shadow: 0 0 0 3px var(--neon-soft);
+      }
+      .contact-card {
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        padding: 24px;
+        background: var(--bg);
+      }
+      .contact-card p {
+        margin-bottom: 0.9rem;
+        word-break: break-word;
+      }
+      .contact-card small {
+        color: var(--muted);
+        display: block;
+      }
+      .alert-neon {
+        border: 1px solid var(--neon);
+        background: var(--neon-soft);
+        color: var(--text);
+        border-radius: 14px;
+      }
+
+      footer {
+        border-top: 1px solid var(--line);
+        padding: 28px 0;
+        color: var(--muted);
+        text-align: center;
+        font-size: 0.92rem;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+        * {
+          transition-duration: 0.01ms !important;
+          animation-duration: 0.01ms !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- ================= NAVBAR ================= -->
+    <div class="nav-wrap">
+      <nav class="navbar navbar-expand-lg navbar-pill">
+        <a class="brand" href="#home"
+          >{{ perfil.naran_kompletu.split.0|default:"Portofólio" }}<span
+            >.</span
+          ></a
+        >
+
+        <div class="ms-auto order-lg-3 d-flex align-items-center gap-2">
+          <a href="#contact" class="btn btn-neon d-none d-lg-inline-flex"
+            >Contact Me</a
+          >
+          <button
+            type="button"
+            class="theme-btn"
+            id="themeToggle"
+            aria-label="Troka tema dark/light"
+          >
+            <svg class="i-moon" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" />
+            </svg>
+            <svg
+              class="i-sun"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+            >
+              <circle cx="12" cy="12" r="4.2" />
+              <path
+                d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"
+              />
+            </svg>
+          </button>
+          <button
+            class="navbar-toggler d-lg-none"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#menu"
+            aria-label="Menu"
+          >
+            <span class="toggler-bars"></span>
+          </button>
+        </div>
+
+        <div class="collapse navbar-collapse justify-content-center" id="menu">
+          <ul class="navbar-nav">
+            <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+            <li class="nav-item">
+              <a class="nav-link" href="#about">About Me</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#education">Education</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#skills">Skills</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#projects">Projects</a>
+            </li>
+            {% if experiensia %}
+            <li class="nav-item">
+              <a class="nav-link" href="#experience">Experience</a>
+            </li>
+            {% endif %}
+            <li class="nav-item d-lg-none mt-2">
+              <a class="btn btn-neon w-100" href="#contact">Contact Me</a>
+            </li>
+          </ul>
+        </div>
+      </nav>
+    </div>
+
+    <!-- ================= HOME ================= -->
+    <section id="home" class="hero">
+      <div class="container">
+        <div class="row align-items-center g-5">
+          <div class="col-lg-7 order-2 order-lg-1">
+            <p class="hello">Bemvindu, mai ha'u nia pajina web portofólio</p>
+            <h1 class="hero-name" id="heroName">{{ perfil.naran_kompletu }}</h1>
+            <p class="role">
+              <span class="typed" id="typed"></span><span class="cursor"></span>
+            </p>
+            <p class="intro">{{ perfil.introdusaun }}</p>
+            <div class="d-flex flex-wrap gap-3 mt-4">
+              <a href="#projects" class="btn btn-neon">Hare Projetu</a>
+              <a href="#contact" class="btn btn-line">Kontaktu</a>
+            </div>
+          </div>
+          <div class="col-lg-5 order-1 order-lg-2">
+            <div class="photo-frame">
+              {% if perfil.imajen %}<img
+                src="{{ perfil.imajen.url }}"
+                alt="Foto {{ perfil.naran_kompletu }}"
+              />{% else %}<svg viewBox="0 0 24 24" fill="currentColor">
+                <circle cx="12" cy="8" r="4.2" />
+                <path d="M3.5 21c0-4.6 3.8-7.5 8.5-7.5s8.5 2.9 8.5 7.5z" /></svg
+              >{% endif %}
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= ABOUT ================= -->
+    <section id="about" class="alt">
+      <div class="container">
+        <div class="sec-head">
+          <h2>About Me</h2>
+          <p>Informasaun badak kona-ba ha'u</p>
+        </div>
+        <div class="row g-4">
+          <div class="col-lg-7"><p>{{ perfil.biografia|linebreaksbr }}</p></div>
+          <div class="col-lg-5">
+            <ul class="info-list">
+              <li><b>Naran</b><span>{{ perfil.naran_kompletu }}</span></li>
+              {% if perfil.data_moris %}
+              <li>
+                <b>Data moris</b
+                ><span>{{ perfil.data_moris|date:"d/m/Y" }}</span>
+              </li>
+              {% endif %}
+              <li><b>Hela-fatin</b><span>{{ perfil.enderesu }}</span></li>
+              <li><b>Email</b><span>{{ perfil.email }}</span></li>
+              <li><b>Telefone</b><span>{{ perfil.telefone }}</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= EDUCATION ================= -->
+    <section id="education">
+      <div class="container">
+        <div class="sec-head">
+          <h2>Education</h2>
+          <p>Jornada Edukasionál</p>
+        </div>
+        <div class="timeline">
+          {% for e in edukasaun %}
+          <div class="t-item">
+            <div class="t-year">
+              {{ e.tinan_hahu }} - {{ e.tinan_remata|default:"Agora" }}
+            </div>
+            <h3>{{ e.instituisaun }}</h3>
+            <p>{{ e.nivel_edukasaun }}</p>
+          </div>
+          {% empty %}
+          <p class="text-muted">Seidauk iha dadus.</p>
+          {% endfor %}
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SKILLS ================= -->
+    <section id="skills" class="alt">
+      <div class="container">
+        <div class="sec-head">
+          <h2>Skills</h2>
+          <p>Abilidade no Kompeténsia Téknika</p>
+        </div>
+        <div class="row">
+          <div class="col-lg-8">
+            {% for s in skills %}
+            <div class="skill">
+              <div class="skill-top">
+                <span>{{ s.naran_skill }}</span
+                ><span class="pct">{{ s.grau }}%</span>
+              </div>
+              <div class="bar">
+                <div class="bar-fill" data-w="{{ s.grau }}"></div>
+              </div>
+            </div>
+            {% empty %}
+            <p class="text-muted">Seidauk iha dadus.</p>
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PROJECTS ================= -->
+    <section id="projects">
+      <div class="container">
+        <div class="sec-head">
+          <h2>Projects</h2>
+          <p>Projetu sira-ne'ebé Ha'u Dezenvolve</p>
+        </div>
+        <div class="row g-4">
+          {% for p in projetu %}
+          <div class="col-md-6 col-lg-4">
+            <article class="proj">
+              <div class="proj-img">
+                {% if p.imajen %}<img
+                  src="{{ p.imajen.url }}"
+                  alt="{{ p.naran_projetu }}"
+                />{% else %}{{ p.naran_projetu|slice:":2" }}{% endif %}
+              </div>
+              <div class="proj-body">
+                <h3>{{ p.naran_projetu }}</h3>
+                <p>{{ p.deskrisaun }}</p>
+                {% if p.teknologia %}<p class="mb-0"><span class="tech">{{ p.teknologia }}</span></p>{% endif %}
+              </div>
+              {% if p.link %}
+              <div class="proj-foot">
+                <a
+                  href="{{ p.link }}"
+                  target="_blank"
+                  rel="noopener"
+                  class="btn btn-line btn-sm"
+                  >Haree Projetu</a
+                >
+              </div>
+              {% endif %}
+            </article>
+          </div>
+          {% empty %}
+          <p class="text-muted">Seidauk iha dadus.</p>
+          {% endfor %}
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= EXPERIENCE (opsional) ================= -->
+    {% if experiensia %}
+    <section id="experience" class="alt">
+      <div class="container">
+        <div class="sec-head">
+          <h2>Experience</h2>
+          <p>Esperiénsia servisu</p>
+        </div>
+        <div class="timeline">
+          {% for x in experiensia %}
+          <div class="t-item">
+            <div class="t-year">
+              {{ x.data_hahu|date:"M Y" }} - {% if x.data_remata %}{{
+              x.data_remata|date:"M Y" }}{% else %}Agora{% endif %}
+            </div>
+            <h3>{{ x.pozisaun }}</h3>
+            <p>{{ x.naran_kompania }}</p>
+            {% if x.deskrisaun %}
+            <p class="mt-2">{{ x.deskrisaun }}</p>
+            {% endif %}
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+    </section>
+    {% endif %}
+
+    <!-- ================= CONTACT ================= -->
+    <section id="contact">
+      <div class="container">
+        <div class="sec-head">
+          <h2>Contact</h2>
+          <p>Mai ita halo ligasaun no servisu hamutuk</p>
+        </div>
+        {% if messages %}{% for m in messages %}
+        <div class="alert alert-neon mb-4">{{ m }}</div>
+        {% endfor %}{% endif %}
+        <div class="row g-4">
+          <div class="col-lg-7">
+            <form method="post" action="/#contact">
+              {% csrf_token %}
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <input
+                    type="text"
+                    name="naran"
+                    class="form-control"
+                    placeholder="Naran"
+                    required
+                  />
+                </div>
+                <div class="col-md-6">
+                  <input
+                    type="email"
+                    name="email"
+                    class="form-control"
+                    placeholder="Email"
+                    required
+                  />
+                </div>
+                <div class="col-12">
+                  <input
+                    type="text"
+                    name="sujeitu"
+                    class="form-control"
+                    placeholder="Assuntu"
+                    required
+                  />
+                </div>
+                <div class="col-12">
+                  <textarea
+                    name="mensajen"
+                    rows="5"
+                    class="form-control"
+                    placeholder="Mensajen"
+                    required
+                  ></textarea>
+                </div>
+                <div class="col-12">
+                  <button type="submit" class="btn btn-neon px-4">
+                    Send Message
+                  </button>
+                </div>
+              </div>
+            </form>
+          </div>
+          <div class="col-lg-5">
+            <div class="contact-card">
+              <p><small>Email</small>{{ perfil.email }}</p>
+              <p><small>N&uacute;meru telefone</small>{{ perfil.telefone }}</p>
+              <p class="mb-0"><small>Hela-fatin</small>{{ perfil.enderesu }}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="container">
+        &copy; 2026 {{ perfil.naran_kompletu }}. All Rights Reserved.
+      </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+      var reduce = window.matchMedia(
+        "(prefers-reduced-motion: reduce)",
+      ).matches;
+
+      /* --- Nama dipecah per kata (satu kata per baris) --- */
+      (function () {
+        var el = document.getElementById("heroName");
+        var words = el.textContent.trim().split(/\s+/).filter(Boolean);
+        if (words.length) {
+          el.setAttribute("aria-label", words.join(" "));
+          el.innerHTML = words
+            .map(function (w) {
+              return '<span aria-hidden="true">' + w + "</span>";
+            })
+            .join("");
+        }
+      })();
+
+      /* --- Animasi ketikan --- */
+      (function () {
+        var roles = [
+          "{{ perfil.titlu|escapejs }}",
+          "Junior Web Developer",
+        ].filter(function (r, i, a) {
+          return r && a.indexOf(r) === i;
+        });
+        var out = document.getElementById("typed");
+        if (reduce) {
+          out.textContent = roles[0];
+          return;
+        }
+        var r = 0,
+          c = 0,
+          del = false;
+        function tick() {
+          var word = roles[r];
+          out.textContent = word.slice(0, c);
+          var wait = del ? 40 : 90;
+          if (!del && c === word.length) {
+            del = true;
+            wait = 1600;
+          } else if (del && c === 0) {
+            del = false;
+            r = (r + 1) % roles.length;
+            wait = 400;
+          } else {
+            c += del ? -1 : 1;
+          }
+          setTimeout(tick, wait);
+        }
+        tick();
+      })();
+
+      /* --- Dark / Light dengan animasi lingkaran --- */
+      (function () {
+        var root = document.documentElement;
+        function setTheme(t) {
+          root.setAttribute("data-theme", t);
+          try {
+            localStorage.setItem("theme", t);
+          } catch (e) {}
+        }
+        document
+          .getElementById("themeToggle")
+          .addEventListener("click", function (e) {
+            var next =
+              root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+            if (!document.startViewTransition || reduce) {
+              setTheme(next);
+              return;
+            }
+            var x = e.clientX,
+              y = e.clientY;
+            var rad = Math.hypot(
+              Math.max(x, innerWidth - x),
+              Math.max(y, innerHeight - y),
+            );
+            var vt = document.startViewTransition(function () {
+              setTheme(next);
+            });
+            vt.ready.then(function () {
+              root.animate(
+                {
+                  clipPath: [
+                    "circle(0px at " + x + "px " + y + "px)",
+                    "circle(" + rad + "px at " + x + "px " + y + "px)",
+                  ],
+                },
+                {
+                  duration: 650,
+                  easing: "ease-in-out",
+                  pseudoElement: "::view-transition-new(root)",
+                },
+              );
+            });
+          });
+      })();
+
+      /* --- Bar skill terisi saat terlihat --- */
+      (function () {
+        var bars = document.querySelectorAll(".bar-fill");
+        function fill(b) {
+          b.style.width = b.getAttribute("data-w") + "%";
+        }
+        if (!("IntersectionObserver" in window) || reduce) {
+          bars.forEach(fill);
+          return;
+        }
+        var io = new IntersectionObserver(
+          function (items) {
+            items.forEach(function (it) {
+              if (it.isIntersecting) {
+                fill(it.target);
+                io.unobserve(it.target);
+              }
+            });
+          },
+          { threshold: 0.4 },
+        );
+        bars.forEach(function (b) {
+          io.observe(b);
+        });
+      })();
+
+      /* --- Tutup menu mobile setelah klik --- */
+      document.querySelectorAll("#menu a").forEach(function (a) {
+        a.addEventListener("click", function () {
+          var m = document.getElementById("menu");
+          if (m.classList.contains("show"))
+            bootstrap.Collapse.getOrCreateInstance(m).hide();
+        });
+      });
+    </script>
+  </body>
+</html>
